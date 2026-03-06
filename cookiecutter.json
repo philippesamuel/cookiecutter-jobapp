@@ -4,5 +4,8 @@
   "job_title_short": "Position",
   "language": ["de", "en"],
   "source_url": "",
-  "folder_name": "{{ '%04d' % cookiecutter.app_id }}_{{ cookiecutter.company_short }}_{{ cookiecutter.job_title_short }}"
+  "folder_name": "{{ '%04d' % cookiecutter.app_id }}.{{ cookiecutter.company_short }}_{{ cookiecutter.job_title_short }}",
+  "app_name": "{{'Bewerbung' if cookiecutter.language == 'de' else 'Application'}}",
+  "letter_name": "{{'Anschreiben' if cookiecutter.language == 'de' else 'Cover-Letter'}}",
+  "resume_name": "{{'Lebenslauf' if cookiecutter.language == 'de' else 'CV'}}"
 }
