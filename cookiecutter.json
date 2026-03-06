@@ -1,0 +1,8 @@
+{
+  "app_id": 1,
+  "company_short": "Company",
+  "job_title_short": "Position",
+  "language": ["de", "en"],
+  "source_url": "",
+  "folder_name": "{{ '%04d' % cookiecutter.app_id }}_{{ cookiecutter.company_short }}_{{ cookiecutter.job_title_short }}"
+}
