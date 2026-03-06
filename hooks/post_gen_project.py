@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -100,6 +101,14 @@ def git_init() -> None:
         print(f"  [warn] git commit failed: {result.stderr.strip()}")
 
 
+def prune_unused_language() -> None:
+    language = "{{ cookiecutter.language }}"
+    resume_dir = PROJECT_DIR / "resume"
+    for lang_dir in resume_dir.iterdir():
+        if lang_dir.is_dir() and lang_dir.name != language:
+            shutil.rmtree(lang_dir)
+            print(f"  [ok]   removed resume/{lang_dir.name}")
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
@@ -107,4 +116,5 @@ if __name__ == "__main__":
     create_cv_symlinks()
     create_attachment_symlinks()
     git_init()
+    prune_unused_language()
     print("── Done ─────────────────────────────────────────────────\n")
