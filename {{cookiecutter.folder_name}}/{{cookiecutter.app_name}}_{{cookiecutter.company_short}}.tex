@@ -1,8 +1,8 @@
 %!TEX TS-program = lualatex
 %!TEX encoding = UTF-8 Unicode
 % ============================================================
-% Bewerbung DKB — Master-Dokument
-% Compile: lualatex Bewerbung_DKB_Tech-Analyst_Philippe-Costa.tex  (zweimal)
+% {{cookiecutter.app_name}} {{cookiecutter.company_short}} — Master-Dokument
+% Compile: lualatex ....tex  (zweimal)
 %
 % Struktur:
 %   p.1      Anschreiben          (inline, awesome-cv)
@@ -14,7 +14,13 @@
 % ============================================================
 \documentclass[11pt, a4paper]{awesome-cv}
 \usepackage[T1]{fontenc}
+
+{%- if cookiecutter.language == 'en' -%}
+\usepackage[english]{babel}
+{%- elif cookiecutter.language == 'de' -%}
 \usepackage[ngerman]{babel}
+{% endif %}
+
 \usepackage{pdfpages}
 \usepackage{bookmark}
 \usepackage{hyperref}
@@ -27,9 +33,9 @@
 
 \hypersetup{
   pdfauthor        = {Philippe Costa},
-  pdftitle         = {Bewerbung - DKB Service GmbH},
-  pdfsubject       = {Tech Analyst - Customer Service Data Platform},
-  pdfkeywords      = {Bewerbung, Tech Analyst, Datenqualität, Philippe Costa},
+  pdftitle         = {{{cookiecutter.app_name}} - {{cookiecutter.company_long}}},
+  pdfsubject       = {{{cookiecutter.position_long}}},
+  pdfkeywords      = {Bewerbung, Application, {{cookiecutter.position}}, Philippe Costa},
   bookmarksopen    = true,
   bookmarksnumbered = false,
   hidelinks,
@@ -40,10 +46,16 @@
 %-------------------------------------------------------------------------------
 %\photo[circle,noedge,left]{./assets/wrong}
 \name{Philippe}{Costa}
-\position{Tech Analyst{\enskip\cdotp\enskip}M.Sc. Chemieingenieur (TU Berlin \textendash 1,3)}
+
+{%- if cookiecutter.language == 'en' -%}
+\position{{{cookiecutter.position}}{\enskip\cdotp\enskip}M.Sc. Chemical Engineer (TU Berlin \textendash 1.3)}
+{%- elif cookiecutter.language == 'de' -%}
+\position{{{cookiecutter.position}}{\enskip\cdotp\enskip}M.Sc. Chemieingenieur (TU Berlin \textendash 1,3)}
+{% endif %}
+
 \address{Antwerpener Str. 38, 13353 Berlin, DEUTSCHLAND}
 
-\mobile{(+49) 178 8260-592}
+\mobile{+49 178 8260-592}
 \email{philippe.sa.costa@gmail.com}
 \homepage{philippecosta.de}
 \github{philippesamuel}
