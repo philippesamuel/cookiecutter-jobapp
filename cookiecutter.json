@@ -7,5 +7,6 @@
   "folder_name": "{{ '%04d' % cookiecutter.app_id }}.{{ cookiecutter.company_short }}_{{ cookiecutter.job_title_short }}",
   "app_name": "{{'Bewerbung' if cookiecutter.language == 'de' else 'Application'}}",
   "letter_name": "{{'Anschreiben' if cookiecutter.language == 'de' else 'Cover-Letter'}}",
-  "resume_name": "{{'Lebenslauf' if cookiecutter.language == 'de' else 'CV'}}"
+  "resume_name": "{{'Lebenslauf' if cookiecutter.language == 'de' else 'Resume'}}",
+  "attach_name": "{{'Anlagen' if cookiecutter.language == 'de' else 'Attachments'}}"
 }

@@ -27,22 +27,10 @@
 % Configure page margins with geometry
 \geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
 
-% Specify the location of the included fonts
-\fontdir[fonts/]
-
 % Color for highlights
 % Awesome Colors: awesome-emerald, awesome-skyblue, awesome-red, awesome-pink, awesome-orange
 %                 awesome-nephritis, awesome-concrete, awesome-darknight
 \colorlet{awesome}{awesome-skyblue}
-% Uncomment if you would like to specify your own color
-% \definecolor{awesome}{HTML}{CA63A8}
-
-% Colors for text
-% Uncomment if you would like to specify your own color
-% \definecolor{darktext}{HTML}{414141}
-% \definecolor{text}{HTML}{333333}
-% \definecolor{graytext}{HTML}{5D5D5D}
-% \definecolor{lighttext}{HTML}{999999}
 
 % Set false if you don't want to highlight section with awesome color
 \setbool{acvSectionColorHighlight}{false}
@@ -79,14 +67,15 @@
 %	LETTER INFORMATION
 %	All of the below lines must be filled out
 %-------------------------------------------------------------------------------
-% The company being applied to
-\recipient
-  {Isabell Schlegel}
-  {Stromnetz Berlin GmbH\\Eichenstraße 3a\\12435 Berlin}
-% The date on the letter, default is the date of compilation
-\letterdate{\today}
 
 {%- if cookiecutter.language == 'en' -%}
+% The company being applied to
+\recipient
+  {Hiring Manager}
+  {{{cookiecutter.company_full}}\\
+  '\\'.join(cookiecutter.company_address_lines)}
+% The date on the letter, default is the date of compilation
+\letterdate{\today}
 \lettertitle{Application for Position -- {{cookiecutter.position_full}}}
 \letteropening{Dear Sir or Madam,}
 \letterclosing{Best regards,}
@@ -98,6 +87,13 @@
   B.Sc.-Diploma UFMG 2016 
 }
 {%- elif cookiecutter.language == 'de' -%}
+% The company being applied to
+\recipient
+  {Personalabteilung}
+  {{{cookiecutter.company_full}}\\
+  '\\'.join(cookiecutter.company_address_lines)}
+% The date on the letter, default is the date of compilation
+\letterdate{\today}
 \lettertitle{Bewerbung als {{cookiecutter.position_full}}}
 \letteropening{Sehr geehrte Damen und Herren,}
 \letterclosing{Mit freundlichen Grüßen}

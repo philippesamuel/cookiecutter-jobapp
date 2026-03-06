@@ -54,7 +54,6 @@
 {% endif %}
 
 \address{Antwerpener Str. 38, 13353 Berlin, DEUTSCHLAND}
-
 \mobile{+49 178 8260-592}
 \email{philippe.sa.costa@gmail.com}
 \homepage{philippecosta.de}
@@ -64,30 +63,51 @@
 %-------------------------------------------------------------------------------
 %  ANSCHREIBEN-METADATEN
 %-------------------------------------------------------------------------------
-\recipient
-  {Nicole Berkovich}
-  {Deutsche Kreditbank AG\\
-  Berlin, Deutschland}
-\letterdate{\today}
-\lettertitle{Bewerbung als Tech Analyst -- Customer Service Data Platform (m/w/d)}
-\letteropening{Sehr geehrte Frau Berkovich,}
-\letterclosing{Mit freundlichen Grüßen}
 
-% Anlagen mit Hyperlinks zu den jeweiligen Seiten im Dokument
-% \letterenclosure[Anlagen]{
-%   \hyperlink{anl:lebenslauf}{Lebenslauf},\space
-%   \hyperlink{anl:basf2224}{Arbeitszeugnis BASF 2022--2024},\space
-%   \hyperlink{anl:tubzeugnis}{M.Sc.-Zeugnis TU Berlin 2021},\space
-%   \hyperlink{anl:basf2020}{Praktikantenzeugnis BASF 2020},\space
-%   \hyperlink{anl:ufmg}{B.Sc.-Zeugnis UFMG 2016}
-% }
+{%- if cookiecutter.language == 'en' -%}
+% The company being applied to
+\recipient
+  {Hiring Manager}
+  {{{cookiecutter.company_full}}\\
+  '\\'.join(cookiecutter.company_address_lines)}
+% The date on the letter, default is the date of compilation
+\letterdate{\today}
+\lettertitle{Application for Position -- {{cookiecutter.position_full}}}
+\letteropening{Dear Sir or Madam,}
+\letterclosing{Best regards,}
+\letterenclosure[attachments]{
+  Resume, 
+  Reference Letter BASF 2022-2024, 
+  M.Sc.-Diploma TU Berlin 2021, 
+  Internship Reference Letter BASF 2020, 
+  B.Sc.-Diploma UFMG 2016 
+}
+{%- elif cookiecutter.language == 'de' -%}
+% The company being applied to
+\recipient
+  {Personalabteilung}
+  {{{cookiecutter.company_full}}\\
+  '\\'.join(cookiecutter.company_address_lines)}
+% The date on the letter, default is the date of compilation
+\letterdate{\today}
+\lettertitle{Bewerbung als {{cookiecutter.position_full}}}
+\letteropening{Sehr geehrte Damen und Herren,}
+\letterclosing{Mit freundlichen Grüßen}
+\letterenclosure[Anlagen]{
+  Lebenslauf, 
+  Arbeitszeugnis BASF 2022-2024, 
+  M.Sc.-Zeugnis TU Berlin 2021, 
+  Praktikantenzeugnis BASF 2020, 
+  B.Sc.-Zeugnis UFMG 2016 
+}
+{% endif %}
 
 %-------------------------------------------------------------------------------
 \begin{document}
 \pagestyle{empty}
 
 %  ── p.1  ANSCHREIBEN ──────────────────────────────────────────────────────────
-\bookmark[page=1, level=0]{Anschreiben}
+\bookmark[page=1, level=0]{{{cookiecutter.coverletter_name}}}
 \makecvheader[R]
 
 \makelettertitle
@@ -99,49 +119,78 @@
 % Manual enclosure block with hyperlinks
 \par\medskip
 \par\medskip
-\letterenclosurestyle{Anlagen:}
+\letterenclosurestyle{{{cookiecutter.attach_name}}:}
     \begingroup
       \setlength{\parskip}{0pt}%
       \renewcommand{\labelitemi}{\textendash}%
       \begin{itemize}[leftmargin=2ex, nosep, noitemsep]
-        % \item \letterenclosurestyle{\hyperlink{anl:lebenslauf}{Lebenslauf}}
+        \item \letterenclosurestyle{\hyperlink{anl:lebenslauf}{{{cookiecutter.resume_name}}}}
+
+        {%- if cookiecutter.language == 'en' -%}
+        \item \letterenclosurestyle{\hyperlink{anl:basf2224}{Reference Letter BASF 2022--2024}}
+        \item \letterenclosurestyle{\hyperlink{anl:tubzeugnis}{M.Sc.-Diploma TU Berlin 2021}}
+        \item \letterenclosurestyle{\hyperlink{anl:basf2020}{Internship Reference Letter BASF 2020}}
+        \item \letterenclosurestyle{\hyperlink{anl:ufmg}{B.Sc.-Diploma UFMG 2016}}
+        {%- elif cookiecutter.language == 'de' -%}
         \item \letterenclosurestyle{\hyperlink{anl:basf2224}{Arbeitszeugnis BASF 2022--2024}}
         \item \letterenclosurestyle{\hyperlink{anl:tubzeugnis}{M.Sc.-Zeugnis TU Berlin 2021}}
         \item \letterenclosurestyle{\hyperlink{anl:basf2020}{Praktikantenzeugnis BASF 2020}}
         \item \letterenclosurestyle{\hyperlink{anl:ufmg}{B.Sc.-Zeugnis UFMG 2016}}
+        {% endif %}
+
       \end{itemize}
       \endgroup
 \par
 
 %  ── p.2-3  LEBENSLAUF ────────────────────────────────────────────────────────
-% \bookmark[page=2, level=0]{Lebenslauf}
-% \hypertarget{anl:lebenslauf}{}
-% \includepdf[pages=1, pagecommand={}]{resume/resume.pdf}
-% \includepdf[pages=2-, pagecommand={}]{resume/resume.pdf}
+\bookmark[page=2, level=0]{{{cookiecutter.resume_name}}}
+\hypertarget{anl:lebenslauf}{}
+\includepdf[pages=1, pagecommand={}]{resume/resume.pdf}
+\includepdf[pages=2-, pagecommand={}]{resume/resume.pdf}
 
 %  ── p.4-5  BASF ZEUGNIS 2022-2024 ───────────────────────────────────────────
+{%- if cookiecutter.language == 'en' -%}
+\bookmark[page=2, level=0]{Reference Letter - BASF Schwarzheide (2022-2024)}
+{%- elif cookiecutter.language == 'de' -%}
 \bookmark[page=2, level=0]{Arbeitszeugnis - BASF Schwarzheide (2022-2024)}
+{% endif %}
 \hypertarget{anl:basf2224}{}
 \includepdf[pages=1, pagecommand={}]{attachments/BASF_Zeugnis_2022-2024.pdf}
 \includepdf[pages=2-, pagecommand={}]{attachments/BASF_Zeugnis_2022-2024.pdf}
 
 %  ── p.6-8  TU BERLIN ZEUGNIS + NOTENÜBERSICHT ────────────────────────────────
+{%- if cookiecutter.language == 'en' -%}
+\bookmark[page=4, level=0]{Diploma M.Sc. - TU Berlin}
+\bookmark[page=4, level=1]{Diploma}
+\bookmark[page=5, level=1]{Grades}
+{%- if cookiecutter.language == 'de' -%}
 \bookmark[page=4, level=0]{Abschlusszeugnis M.Sc. - TU Berlin}
 \bookmark[page=4, level=1]{Urkunde}
 \bookmark[page=5, level=1]{Notenübersicht}
+{%- endif %}
 \hypertarget{anl:tubzeugnis}{}
 \includepdf[pages=1, pagecommand={}]{attachments/TUBerlin_Zeugnis_MSc.pdf}
 \includepdf[pages=2-, pagecommand={}]{attachments/TUBerlin_Zeugnis_MSc.pdf}
 
 %  ── p.9  BASF PRAKTIKANTENZEUGNIS 2020 ───────────────────────────────────────
+{%- if cookiecutter.language == 'en' -%}
 \bookmark[page=7, level=0]{Praktikantenzeugnis - BASF Schwarzheide (2020)}
+{%- elif cookiecutter.language == 'de' -%}
+\bookmark[page=7, level=0]{Praktikantenzeugnis - BASF Schwarzheide (2020)}
+{% endif %}
 \hypertarget{anl:basf2020}{}
 \includepdf[pages=-, pagecommand={}]{attachments/BASF_Praktikantenzeugnis_2020.pdf}
 
 %  ── p.10-11  UFMG ZEUGNIS ────────────────────────────────────────────────────
+{%- if cookiecutter.language == 'en' -%}
+\bookmark[page=8, level=0]{Diploma B.Sc. - UFMG}
+\bookmark[page=8, level=1]{Original (Portuguese)}
+\bookmark[page=9, level=1]{German Translation}
+{%- if cookiecutter.language == 'de' -%}
 \bookmark[page=8, level=0]{Abschlusszeugnis B.Sc. - UFMG}
 \bookmark[page=8, level=1]{Original (Portugiesisch)}
 \bookmark[page=9, level=1]{Deutsche Übersetzung}
+{% endif %}
 \hypertarget{anl:ufmg}{}
 \includepdf[pages=1, landscape, angle=-90, pagecommand={}]{attachments/UFMG_Zeugnis_DE_PT.pdf}
 \includepdf[pages=3, landscape, angle=-90, pagecommand={}]{attachments/UFMG_Zeugnis_DE_PT.pdf}
