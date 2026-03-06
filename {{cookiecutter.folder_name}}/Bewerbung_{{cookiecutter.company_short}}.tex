@@ -1,0 +1,137 @@
+%!TEX TS-program = lualatex
+%!TEX encoding = UTF-8 Unicode
+% ============================================================
+% Bewerbung DKB — Master-Dokument
+% Compile: lualatex Bewerbung_DKB_Tech-Analyst_Philippe-Costa.tex  (zweimal)
+%
+% Struktur:
+%   p.1      Anschreiben          (inline, awesome-cv)
+%   p.2-3    Lebenslauf           (includepdf)
+%   p.4-5    BASF Zeugnis 22-24   (includepdf)
+%   p.6-8    TU Berlin Zeugnis    (includepdf)
+%   p.9      BASF Praktikum 2020  (includepdf)
+%   p.10-11  UFMG Zeugnis         (includepdf)
+% ============================================================
+\documentclass[11pt, a4paper]{awesome-cv}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{pdfpages}
+\usepackage{bookmark}
+\usepackage{hyperref}
+
+\hyphenation{master‐arbeit prozess‐modellierung sys‐temen}
+\geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
+\fontdir[fonts/]
+\colorlet{awesome}{awesome-skyblue}
+\setbool{acvSectionColorHighlight}{false}
+
+\hypersetup{
+  pdfauthor        = {Philippe Costa},
+  pdftitle         = {Bewerbung - DKB Service GmbH},
+  pdfsubject       = {Tech Analyst - Customer Service Data Platform},
+  pdfkeywords      = {Bewerbung, Tech Analyst, Datenqualität, Philippe Costa},
+  bookmarksopen    = true,
+  bookmarksnumbered = false,
+  hidelinks,
+}
+
+%-------------------------------------------------------------------------------
+%  PERSÖNLICHE DATEN
+%-------------------------------------------------------------------------------
+%\photo[circle,noedge,left]{./assets/wrong}
+\name{Philippe}{Costa}
+\position{Tech Analyst{\enskip\cdotp\enskip}M.Sc. Chemieingenieur (TU Berlin \textendash 1,3)}
+\address{Antwerpener Str. 38, 13353 Berlin, DEUTSCHLAND}
+
+\mobile{(+49) 178 8260-592}
+\email{philippe.sa.costa@gmail.com}
+\homepage{philippecosta.de}
+\github{philippesamuel}
+\linkedin{santosdacosta}
+
+%-------------------------------------------------------------------------------
+%  ANSCHREIBEN-METADATEN
+%-------------------------------------------------------------------------------
+\recipient
+  {Nicole Berkovich}
+  {Deutsche Kreditbank AG\\
+  Berlin, Deutschland}
+\letterdate{\today}
+\lettertitle{Bewerbung als Tech Analyst -- Customer Service Data Platform (m/w/d)}
+\letteropening{Sehr geehrte Frau Berkovich,}
+\letterclosing{Mit freundlichen Grüßen}
+
+% Anlagen mit Hyperlinks zu den jeweiligen Seiten im Dokument
+% \letterenclosure[Anlagen]{
+%   \hyperlink{anl:lebenslauf}{Lebenslauf},\space
+%   \hyperlink{anl:basf2224}{Arbeitszeugnis BASF 2022--2024},\space
+%   \hyperlink{anl:tubzeugnis}{M.Sc.-Zeugnis TU Berlin 2021},\space
+%   \hyperlink{anl:basf2020}{Praktikantenzeugnis BASF 2020},\space
+%   \hyperlink{anl:ufmg}{B.Sc.-Zeugnis UFMG 2016}
+% }
+
+%-------------------------------------------------------------------------------
+\begin{document}
+\pagestyle{empty}
+
+%  ── p.1  ANSCHREIBEN ──────────────────────────────────────────────────────────
+\bookmark[page=1, level=0]{Anschreiben}
+\makecvheader[R]
+
+\makelettertitle
+
+\input{coverletter/coverletter-body}
+
+\makeletterclosing
+
+% Manual enclosure block with hyperlinks
+\par\medskip
+\par\medskip
+\letterenclosurestyle{Anlagen:}
+    \begingroup
+      \setlength{\parskip}{0pt}%
+      \renewcommand{\labelitemi}{\textendash}%
+      \begin{itemize}[leftmargin=2ex, nosep, noitemsep]
+        % \item \letterenclosurestyle{\hyperlink{anl:lebenslauf}{Lebenslauf}}
+        \item \letterenclosurestyle{\hyperlink{anl:basf2224}{Arbeitszeugnis BASF 2022--2024}}
+        \item \letterenclosurestyle{\hyperlink{anl:tubzeugnis}{M.Sc.-Zeugnis TU Berlin 2021}}
+        \item \letterenclosurestyle{\hyperlink{anl:basf2020}{Praktikantenzeugnis BASF 2020}}
+        \item \letterenclosurestyle{\hyperlink{anl:ufmg}{B.Sc.-Zeugnis UFMG 2016}}
+      \end{itemize}
+      \endgroup
+\par
+
+%  ── p.2-3  LEBENSLAUF ────────────────────────────────────────────────────────
+% \bookmark[page=2, level=0]{Lebenslauf}
+% \hypertarget{anl:lebenslauf}{}
+% \includepdf[pages=1, pagecommand={}]{resume/resume.pdf}
+% \includepdf[pages=2-, pagecommand={}]{resume/resume.pdf}
+
+%  ── p.4-5  BASF ZEUGNIS 2022-2024 ───────────────────────────────────────────
+\bookmark[page=2, level=0]{Arbeitszeugnis - BASF Schwarzheide (2022-2024)}
+\hypertarget{anl:basf2224}{}
+\includepdf[pages=1, pagecommand={}]{attachments/BASF_Zeugnis_2022-2024.pdf}
+\includepdf[pages=2-, pagecommand={}]{attachments/BASF_Zeugnis_2022-2024.pdf}
+
+%  ── p.6-8  TU BERLIN ZEUGNIS + NOTENÜBERSICHT ────────────────────────────────
+\bookmark[page=4, level=0]{Abschlusszeugnis M.Sc. - TU Berlin}
+\bookmark[page=4, level=1]{Urkunde}
+\bookmark[page=5, level=1]{Notenübersicht}
+\hypertarget{anl:tubzeugnis}{}
+\includepdf[pages=1, pagecommand={}]{attachments/TUBerlin_Zeugnis_MSc.pdf}
+\includepdf[pages=2-, pagecommand={}]{attachments/TUBerlin_Zeugnis_MSc.pdf}
+
+%  ── p.9  BASF PRAKTIKANTENZEUGNIS 2020 ───────────────────────────────────────
+\bookmark[page=7, level=0]{Praktikantenzeugnis - BASF Schwarzheide (2020)}
+\hypertarget{anl:basf2020}{}
+\includepdf[pages=-, pagecommand={}]{attachments/BASF_Praktikantenzeugnis_2020.pdf}
+
+%  ── p.10-11  UFMG ZEUGNIS ────────────────────────────────────────────────────
+\bookmark[page=8, level=0]{Abschlusszeugnis B.Sc. - UFMG}
+\bookmark[page=8, level=1]{Original (Portugiesisch)}
+\bookmark[page=9, level=1]{Deutsche Übersetzung}
+\hypertarget{anl:ufmg}{}
+\includepdf[pages=1, landscape, angle=-90, pagecommand={}]{attachments/UFMG_Zeugnis_DE_PT.pdf}
+\includepdf[pages=3, landscape, angle=-90, pagecommand={}]{attachments/UFMG_Zeugnis_DE_PT.pdf}
+
+\end{document}

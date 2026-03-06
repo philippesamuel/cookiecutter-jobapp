@@ -1,0 +1,124 @@
+%!TEX TS-program = lualatex
+%!TEX encoding = UTF-8 Unicode
+% Awesome CV LaTeX Template for Cover Letter
+%
+% This template has been downloaded from:
+% https://github.com/posquit0/Awesome-CV
+%
+% Authors:
+% Claud D. Park <posquit0.bj@gmail.com>
+% Lars Richter <mail@ayeks.de>
+%
+% Template license:
+% CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+%
+
+
+%-------------------------------------------------------------------------------
+% CONFIGURATIONS
+%-------------------------------------------------------------------------------
+% A4 paper size by default, use 'letterpaper' for US letter
+\documentclass[11pt, a4paper]{../awesome-cv}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+% Provide hyphenation exceptions in lowercase so TeX matches intended breakpoints.
+\hyphenation{master‐arbeit prozess‐modellierung sys‐temen}
+
+% Configure page margins with geometry
+\geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
+
+% Specify the location of the included fonts
+\fontdir[fonts/]
+
+% Color for highlights
+% Awesome Colors: awesome-emerald, awesome-skyblue, awesome-red, awesome-pink, awesome-orange
+%                 awesome-nephritis, awesome-concrete, awesome-darknight
+\colorlet{awesome}{awesome-skyblue}
+% Uncomment if you would like to specify your own color
+% \definecolor{awesome}{HTML}{CA63A8}
+
+% Colors for text
+% Uncomment if you would like to specify your own color
+% \definecolor{darktext}{HTML}{414141}
+% \definecolor{text}{HTML}{333333}
+% \definecolor{graytext}{HTML}{5D5D5D}
+% \definecolor{lighttext}{HTML}{999999}
+
+% Set false if you don't want to highlight section with awesome color
+\setbool{acvSectionColorHighlight}{false}
+
+% If you would like to change the social information separator from a pipe (|) to something else
+% \renewcommand{\acvHeaderSocialSep}{\quad\textbar\quad}
+
+
+%-------------------------------------------------------------------------------
+%	PERSONAL INFORMATION
+%	Comment any of the lines below if they are not required
+%-------------------------------------------------------------------------------
+% Available options: circle|rectangle,edge/noedge,left/right
+% \photo[circle,noedge,left]{./assets/face-square-s}
+\name{Philippe}{Costa}
+\position{Data Analyst{\enskip\cdotp\enskip}M.Sc. Chemieingenieur (TU Berlin \textendash 1,3)}
+\address{Antwerpener Str. 38, 13353 Berlin, DEUTSCHLAND}
+%\address{Berlin, DE}
+
+\mobile{(+49) 178 8260-592}
+\email{philippe.sa.costa@gmail.com}
+\homepage{philippecosta.de}
+\github{philippesamuel}
+\linkedin{santosdacosta}
+% \gitlab{gitlab-id}
+% \stackoverflow{SO-id}{SO-name}
+% \twitter{@twit}
+% \skype{skype-id}
+% \reddit{reddit-id}
+% \medium{madium-id}
+% \googlescholar{googlescholar-id}{name-to-display}
+%% \firstname and \lastname will be used
+% \googlescholar{googlescholar-id}{}
+% \extrainfo{extra informations}
+
+% \quote{``Be the change that you want to see in the world."}
+
+
+%-------------------------------------------------------------------------------
+%	LETTER INFORMATION
+%	All of the below lines must be filled out
+%-------------------------------------------------------------------------------
+% The company being applied to
+\recipient
+  {Isabell Schlegel}
+  {Stromnetz Berlin GmbH\\Eichenstraße 3a\\12435 Berlin}
+% The date on the letter, default is the date of compilation
+\letterdate{\today}
+% The title of the letter
+\lettertitle{Bewerbung als Data Analyst*in (m/w/d) -- Ref.-Nr.: 16617-1239-1755183-0-S}
+% How the letter is opened
+\letteropening{Sehr geehrte Frau Schlegel,}
+% How the letter is closed
+\letterclosing{Mit freundlichen Grüßen}
+% Any enclosures with the letter
+\letterenclosure[Anlagen]{
+  Lebenslauf, 
+  Arbeitszeugnis BASF 2022-2024, 
+  M.Sc.-Zeugnis TU Berlin 2021, 
+  Praktikantenzeugnis BASF 2020, 
+  B.Sc.-Zeugnis UFMG 2016 
+}
+
+%-------------------------------------------------------------------------------
+\begin{document}
+
+% Print the header with above personal informations
+% Give optional argument to change alignment(C: center, L: left, R: right)
+\makecvheader[R]
+
+% Print the title with above letter informations
+\makelettertitle
+
+\input{coverletter-body.tex}
+
+% Print the signature and enclosures with above letter informations
+\makeletterclosing
+
+\end{document}
