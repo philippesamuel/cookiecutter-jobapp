@@ -107,7 +107,7 @@
 \pagestyle{empty}
 
 %  ── p.1  ANSCHREIBEN ──────────────────────────────────────────────────────────
-\bookmark[page=1, level=0]{ {{- cookiecutter.coverletter_name -}} }
+\bookmark[page=1, level=0]{ {{- cookiecutter.letter_name -}} }
 \makecvheader[R]
 
 \makelettertitle
@@ -163,7 +163,7 @@
 \bookmark[page=4, level=0]{Diploma M.Sc. - TU Berlin}
 \bookmark[page=4, level=1]{Diploma}
 \bookmark[page=5, level=1]{Grades}
-{%- if cookiecutter.language == 'de' -%}
+{%- elif cookiecutter.language == 'de' -%}
 \bookmark[page=4, level=0]{Abschlusszeugnis M.Sc. - TU Berlin}
 \bookmark[page=4, level=1]{Urkunde}
 \bookmark[page=5, level=1]{Notenübersicht}
