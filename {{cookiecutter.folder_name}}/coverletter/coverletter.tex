@@ -48,9 +48,9 @@
 \name{Philippe}{Costa}
 
 {%- if cookiecutter.language == 'en' -%}
-\position{{{cookiecutter.position}}{\enskip\cdotp\enskip}M.Sc. Chemical Engineer (TU Berlin \textendash 1.3)}
+\position{ {{- cookiecutter.job_title_short }}{\enskip\cdotp\enskip}M.Sc. Chemical Engineer (TU Berlin \textendash 1.3)}
 {%- elif cookiecutter.language == 'de' -%}
-\position{{{cookiecutter.position}}{\enskip\cdotp\enskip}M.Sc. Chemieingenieur (TU Berlin \textendash 1,3)}
+\position{ {{- cookiecutter.job_title_short }}{\enskip\cdotp\enskip}M.Sc. Chemieingenieur (TU Berlin \textendash 1,3)}
 {% endif %}
 
 \textendash 1,3)}
@@ -72,11 +72,11 @@
 % The company being applied to
 \recipient
   {Hiring Manager}
-  {{{cookiecutter.company_full}}\\
+  { {{- cookiecutter.company_short }}\\
   '\\'.join(cookiecutter.company_address_lines)}
 % The date on the letter, default is the date of compilation
 \letterdate{\today}
-\lettertitle{Application for Position -- {{cookiecutter.position_full}}}
+\lettertitle{Application for Position -- {{ cookiecutter.job_title_short -}} }
 \letteropening{Dear Sir or Madam,}
 \letterclosing{Best regards,}
 \letterenclosure[attachments]{
@@ -90,11 +90,11 @@
 % The company being applied to
 \recipient
   {Personalabteilung}
-  {{{cookiecutter.company_full}}\\
+  { {{- cookiecutter.company_short }}\\
   '\\'.join(cookiecutter.company_address_lines)}
 % The date on the letter, default is the date of compilation
 \letterdate{\today}
-\lettertitle{Bewerbung als {{cookiecutter.position_full}}}
+\lettertitle{Bewerbung als {{ cookiecutter.job_title_short -}} }
 \letteropening{Sehr geehrte Damen und Herren,}
 \letterclosing{Mit freundlichen Grüßen}
 \letterenclosure[Anlagen]{

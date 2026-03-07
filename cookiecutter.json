@@ -8,5 +8,6 @@
   "app_name": "{{'Bewerbung' if cookiecutter.language == 'de' else 'Application'}}",
   "letter_name": "{{'Anschreiben' if cookiecutter.language == 'de' else 'Cover-Letter'}}",
   "resume_name": "{{'Lebenslauf' if cookiecutter.language == 'de' else 'Resume'}}",
-  "attach_name": "{{'Anlagen' if cookiecutter.language == 'de' else 'Attachments'}}"
+  "attach_name": "{{'Anlagen' if cookiecutter.language == 'de' else 'Attachments'}}",
+  "_copy_without_render": ["*.gitkeep", "*.pdf"]
 }
